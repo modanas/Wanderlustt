@@ -2,8 +2,12 @@ const mongoose = require("mongoose");
 const initData = require("./data.js");
 const Listing = require("../models/listing.js");
 const User = require("../models/user.js");
+const path = require("path");
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
+// Load .env variables from the parent directory
+require("dotenv").config({ path: path.join(__dirname, "../.env") });
+
+const MONGO_URL = process.env.ATLAS_URL || "mongodb://127.0.0.1:27017/wanderlust";
 
 main()
   .then(() => {
